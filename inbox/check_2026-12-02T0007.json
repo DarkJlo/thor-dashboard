@@ -1,0 +1,331 @@
+{
+ "checked_at": "2026-12-02 00:07:26",
+ "source": "Telegram user API (gramJS), CyberFrogsThor bot chat (@cf_thor_bot)",
+ "native_assets": [
+  "W/USD (11)",
+  "FART/USD (2)",
+  "ADA/USD (6)",
+  "ARB/USD (3)",
+  "AVAX/USD (4)",
+  "BNB/USD (6)",
+  "BONK/USD (9)",
+  "BTC/USD (8)",
+  "DOGE/USD (7)",
+  "DOT/USD (2)",
+  "ETH/USD (9)",
+  "HBAR/USD (5)",
+  "HYPE/USD (2)",
+  "INJ/USD (7)",
+  "JTO/USD (2)",
+  "JUP/USD (7)",
+  "LTC/USD (1)",
+  "SAND/USD (6)",
+  "SEI/USD (10)",
+  "SHIB/USD (0)",
+  "SOL/BTC (3)",
+  "SOL/USD (7)",
+  "SUI/USD (9)",
+  "WIF/USD (8)",
+  "XRP/USD (10)",
+  "T:UNIUSDT (1)",
+  "T:MORPHOUSDT (1)",
+  "T:ONDOUSDT (1)",
+  "T:ASTERUSDT (1)"
+ ],
+ "menu_captured_at": "2026-12-02 00:07:29",
+ "active": [
+  {
+   "symbol": "DOT/USD",
+   "timeframe": "1h",
+   "direction": "Short",
+   "source": "all_active",
+   "status_text": "All active",
+   "entry_low": 0.683,
+   "entry_high": 0.686,
+   "tp1": 0.657,
+   "tp2": 0.649,
+   "tp3": 0.641,
+   "invalid": 0.615,
+   "dt": "2026-11-30 00:04:09",
+   "raw_text": "Short 0.686 - 0.683 | TPs: 0.657, 0.649, 0.641 | Invalid: 0.615 | Dt: 2026-11-30 00:04:09"
+  },
+  {
+   "symbol": "UNI/USD",
+   "timeframe": "4h",
+   "direction": "Long",
+   "source": "all_active",
+   "status_text": "All active",
+   "entry_low": 5.0818,
+   "entry_high": 5.3578,
+   "tp1": 7.2053,
+   "tp2": 7.7759,
+   "tp3": 8.3466,
+   "invalid": 10.194,
+   "dt": "2026-09-27 08:31:06",
+   "raw_text": "Long 5.3578 - 5.0818 | TPs: 7.2053, 7.7759, 8.3466 | Invalid: 10.194 | Dt: 2026-09-27 08:31:06"
+  },
+  {
+   "symbol": "XRP/USD",
+   "timeframe": "4h",
+   "direction": "Long",
+   "source": "all_active",
+   "status_text": "All active",
+   "entry_low": 0.981,
+   "entry_high": 0.9931,
+   "tp1": 1.2364,
+   "tp2": 1.3115,
+   "tp3": 1.3867,
+   "invalid": 1.63,
+   "dt": "2026-09-25 16:00:06",
+   "raw_text": "Long 0.9931 - 0.981 | TPs: 1.2364, 1.3115, 1.3867 | Invalid: 1.63 | Dt: 2026-09-25 16:00:06"
+  },
+  {
+   "symbol": "DOT/USD",
+   "timeframe": "1d",
+   "direction": "Long",
+   "source": "all_active",
+   "status_text": "All active",
+   "entry_low": 0.668,
+   "entry_high": 0.702,
+   "tp1": 0.983,
+   "tp2": 1.07,
+   "tp3": 1.157,
+   "invalid": 1.438,
+   "dt": "2026-05-14 00:42:03",
+   "raw_text": "Long 0.702 - 0.668 | TPs: 0.983, 1.07, 1.157 | Invalid: 1.438 | Dt: 2026-05-14 00:42:03"
+  },
+  {
+   "symbol": "JTO/USD",
+   "timeframe": "1d",
+   "direction": "Long",
+   "source": "all_active",
+   "status_text": "All active",
+   "entry_low": 0.261,
+   "entry_high": 0.27758,
+   "tp1": 0.43016,
+   "tp2": 0.47729,
+   "tp3": 0.52442,
+   "invalid": 0.677,
+   "dt": "2026-08-23 00:36:04",
+   "raw_text": "Long 0.27758 - 0.261 | TPs: 0.43016, 0.47729, 0.52442 | Invalid: 0.677 | Dt: 2026-08-23 00:36:04"
+  },
+  {
+   "symbol": "HBAR/USD",
+   "timeframe": "1d",
+   "direction": "Long",
+   "source": "all_active",
+   "status_text": "All active",
+   "entry_low": 0.05437,
+   "entry_high": 0.06236,
+   "tp1": 0.11444,
+   "tp2": 0.13053,
+   "tp3": 0.14661,
+   "invalid": 0.19869,
+   "dt": "2025-11-11 00:06:04",
+   "raw_text": "Long 0.06236 - 0.05437 | TPs: 0.11444, 0.13053, 0.14661 | Invalid: 0.19869 | Dt: 2025-11-11 00:06:04"
+  },
+  {
+   "symbol": "BONK/USD",
+   "timeframe": "1d",
+   "direction": "Long",
+   "source": "all_active",
+   "status_text": "All active",
+   "entry_low": 2.1656e-06,
+   "entry_high": 2.2383e-06,
+   "tp1": 2.9426e-06,
+   "tp2": 3.1602e-06,
+   "tp3": 3.3777e-06,
+   "invalid": 4.082e-06,
+   "dt": "2026-10-06 00:40:04",
+   "raw_text": "Long 0.0000022383 - 0.0000021656 | TPs: 0.0000029426, 0.0000031602, 0.0000033777 | Invalid: 0.000004082 | Dt: 2026-10-06 00:40:04"
+  },
+  {
+   "symbol": "BONK/USD",
+   "timeframe": "1d",
+   "direction": "Long",
+   "source": "all_active",
+   "status_text": "All active",
+   "entry_low": 1.8973e-06,
+   "entry_high": 1.9953e-06,
+   "tp1": 2.5189e-06,
+   "tp2": 2.6806e-06,
+   "tp3": 2.8424e-06,
+   "invalid": 3.366e-06,
+   "dt": "2026-10-24 00:30:04",
+   "raw_text": "Long 0.0000019953 - 0.0000018973 | TPs: 0.0000025189, 0.0000026806, 0.0000028424 | Invalid: 0.000003366 | Dt: 2026-10-24 00:30:04"
+  }
+ ],
+ "all_active_message_summary": "8 signals: 1h DOT/USD Short, 4h UNI/USD Long, 4h XRP/USD Long, 1d DOT/USD Long, 1d JTO/USD Long, 1d HBAR/USD Long, 1d BONK/USD Long, 1d BONK/USD Long.",
+ "all_active_raw": " 1h\nDOT/USD | Price: 0.663\nHitrate: 68.3%\n\ud83d\udd34 Short 0.686 - 0.683\nTPs: 0.657, 0.649, 0.641\nInvalid: 0.615\nDt: 2026-11-30 00:04:09\n\n 4h\nUNI/USD | Price: 4.806\nHitrate: 55%\n\ud83d\udfe2 Long 5.3578 - 5.0818\nTPs: 7.2053, 7.7759, 8.3466\nInvalid: 10.194\nDt: 2026-09-27 08:31:06\n\nXRP/USD | Price: 0.9455\nHitrate: 65.8%\n\ud83d\udfe2 Long 0.9931 - 0.981\nTPs: 1.2364, 1.3115, 1.3867\nInvalid: 1.63\nDt: 2026-09-25 16:00:06\n\n 1d\nDOT/USD | Price: 0.663\nHitrate: 83.9%\n\ud83d\udfe2 Long 0.702 - 0.668\nTPs: 0.983, 1.07, 1.157\nInvalid: 1.438\nDt: 2026-05-14 00:42:03\n\nJTO/USD | Price: 0.2297\nHitrate: 93.8%\n\ud83d\udfe2 Long 0.27758 - 0.261\nTPs: 0.43016, 0.47729, 0.52442\nInvalid: 0.677\nDt: 2026-08-23 00:36:04\n\nHBAR/USD | Price: 0.05084\nHitrate: 64%\n\ud83d\udfe2 Long 0.06236 - 0.05437\nTPs: 0.11444, 0.13053, 0.14661\nInvalid: 0.19869\nDt: 2025-11-11 00:06:04\n\nBONK/USD | Price: 0.000002159\nHitrate: 64%\n\ud83d\udfe2 Long 0.0000022383 - 0.0000021656\nTPs: 0.0000029426, 0.0000031602, 0.0000033777\nInvalid: 0.000004082\nDt: 2026-10-06 00:40:04\n\nBONK/USD | Price: 0.000002159\nHitrate: 64%\n\ud83d\udfe2 Long 0.0000019953 - 0.0000018973\nTPs: 0.0000025189, 0.0000026806, 0.0000028424\nInvalid: 0.000003366\nDt: 2026-10-24 00:30:04",
+ "pair_views": {
+  "T:UNIUSDT (1)": {
+   "text": "T:UNIUSDT 15m | Price: 4.806\nHitrate: 75.6%\n\n\ud83d\udfe2 Long 4.7078 - 4.6965\nTPs: 4.8122, 4.8444, 4.8766\nInvalid: 4.981\nDt: 2026-12-01 11:48:10\n\nT:UNIUSDT 4h | Price: 4.806\nHitrate: 55%\n\n\ud83d\udfe2 Long 5.3578 - 5.0818\nTPs: 7.2053, 7.7759, 8.3466\nInvalid: 10.194\nDt: 2026-09-27 08:31:06\n\n\ud83d\udfe2 Long 3.9596 - 3.8139\nTPs: 4.365, 4.4903, 4.6155\nInvalid: 5.021\nDt: 2026-12-01 08:13:06",
+   "captured_at": "2026-12-02 00:07:32",
+   "prev_captured_at": "2026-12-01 18:13:15",
+   "stale_ladders": [
+    "15m Long 4.6965-4.7078: Dt 2026-12-01 11:48:10 UTC is before the previous read of this pair view (5.9h earlier); age 19.3h",
+    "4h Long 5.0818-5.3578: Dt 2026-09-27 08:31:06 UTC is before the previous read of this pair view (5.9h earlier); age 1582.6h",
+    "4h Long 3.8139-3.9596: Dt 2026-12-01 08:13:06 UTC is before the previous read of this pair view (5.9h earlier); age 22.9h"
+   ]
+  },
+  "T:ONDOUSDT (1)": {
+   "text": "T:ONDOUSDT 15m | Price: 0.28\nHitrate: 70.3%\n\n\ud83d\udfe2 Long 0.27776 - 0.2777\nTPs: 0.2824, 0.28383, 0.28526\nInvalid: 0.2899\nDt: 2026-12-01 13:01:10\n\n\ud83d\udd34 Short 0.28704 - 0.28648\nTPs: 0.2837, 0.28284, 0.28198\nInvalid: 0.2792\nDt: 2026-12-02 06:56:10\n\n\ud83d\udd34 Short 0.28928 - 0.28836\nTPs: 0.28486, 0.28378, 0.2827\nInvalid: 0.2792\nDt: 2026-12-02 06:56:10\n\nT:ONDOUSDT 1h | Price: 0.28\nHitrate: 84.7%\n\n\ud83d\udd34 Short 0.3187 - 0.31583\nTPs: 0.29844, 0.29307, 0.28769\nInvalid: 0.2703\nDt: 2026-11-30 16:14:08",
+   "captured_at": "2026-12-02 00:07:58",
+   "prev_captured_at": "2026-12-01 18:13:41",
+   "stale_ladders": [
+    "15m Long 0.2777-0.27776: Dt 2026-12-01 13:01:10 UTC is before the previous read of this pair view (5.9h earlier); age 18.1h",
+    "1h Short 0.31583-0.3187: Dt 2026-11-30 16:14:08 UTC is before the previous read of this pair view (5.9h earlier); age 38.9h"
+   ]
+  },
+  "LTC/USD (1)": {
+   "text": "LTC/USD 1h | Price: 42.86\nHitrate: 68.7%\n\n\ud83d\udfe2 Long 41.39 - 41.31\nTPs: 42.14, 42.37, 42.6\nInvalid: 43.35\nDt: 2026-12-02 06:40:09",
+   "captured_at": "2026-12-02 00:08:12",
+   "prev_captured_at": "2026-12-01 00:11:54",
+   "stale_ladders": []
+  },
+  "SEI/USD (10)": {
+   "text": "SEI/USD 15m | Price: 0.0364\nHitrate: 67.5%\n\n\ud83d\udd34 Short 0.0382 - 0.0381\nTPs: 0.0374, 0.0372, 0.0369\nInvalid: 0.0362\nDt: 2026-12-01 23:28:10\n\n\ud83d\udd34 Short 0.0386 - 0.0385\nTPs: 0.0376, 0.0373, 0.037\nInvalid: 0.0361\nDt: 2026-11-30 20:57:10\n\n\ud83d\udd34 Short 0.0409 - 0.0407\nTPs: 0.039, 0.0384, 0.0379\nInvalid: 0.0362\nDt: 2026-12-01 23:28:10\n\nSEI/USD 1h | Price: 0.0364\nHitrate: 59.5%\n\n\ud83d\udfe2 Long 0.0324 - 0.032\nTPs: 0.0349, 0.0356, 0.0364\nInvalid: 0.0388\nDt: 2026-11-29 21:18:09\n\n\ud83d\udd34 Short 0.0382 - 0.0381\nTPs: 0.0374, 0.0372, 0.0369\nInvalid: 0.0362\nDt: 2026-12-02 01:37:09\n\n\ud83d\udd34 Short 0.0386 - 0.0385\nTPs: 0.0376, 0.0373, 0.037\nInvalid: 0.0361\nDt: 2026-11-30 21:40:08\n\n\ud83d\udd34 Short 0.0409 - 0.0406\nTPs: 0.0389, 0.0384, 0.0379\nInvalid: 0.0362\nDt: 2026-12-02 01:37:09\n\nSEI/USD 4h | Price: 0.0364\nHitrate: 66.4%\n\n\ud83d\udfe2 Long 0.0324 - 0.032\nTPs: 0.0349, 0.0356, 0.0364\nInvalid: 0.0388\nDt: 2026-11-30 00:10:07\n\n\ud83d\udd34 Short 0.0382 - 0.0381\nTPs: 0.0374, 0.0372, 0.0369\nInvalid: 0.0362\nDt: 2026-12-02 04:29:07\n\n\ud83d\udd34 Short 0.0409 - 0.0406\nTPs: 0.0389, 0.0384, 0.0379\nInvalid: 0.0362\nDt: 2026-12-02 04:29:07",
+   "captured_at": "2026-12-02 00:08:28",
+   "prev_captured_at": "2026-12-01 06:13:36",
+   "stale_ladders": [
+    "15m Short 0.0385-0.0386: Dt 2026-11-30 20:57:10 UTC is before the previous read of this pair view (17.9h earlier); age 34.2h",
+    "1h Long 0.032-0.0324: Dt 2026-11-29 21:18:09 UTC is before the previous read of this pair view (17.9h earlier); age 57.8h",
+    "1h Short 0.0385-0.0386: Dt 2026-11-30 21:40:08 UTC is before the previous read of this pair view (17.9h earlier); age 33.5h",
+    "4h Long 0.032-0.0324: Dt 2026-11-30 00:10:07 UTC is before the previous read of this pair view (17.9h earlier); age 55.0h"
+   ]
+  },
+  "WIF/USD (8)": {
+   "text": "WIF/USD 15m | Price: 0.1378\nHitrate: 65.9%\n\n\ud83d\udd34 Short 0.15666 - 0.15483\nTPs: 0.14653, 0.14396, 0.1414\nInvalid: 0.1331\nDt: 2026-11-29 23:55:10\n\nWIF/USD 1h | Price: 0.1378\nHitrate: 64.7%\n\n\ud83d\udfe2 Long 0.13526 - 0.13519\nTPs: 0.13776, 0.13853, 0.1393\nInvalid: 0.1418\nDt: 2026-12-01 19:38:08\n\n\ud83d\udfe2 Long 0.1334 - 0.13317\nTPs: 0.13661, 0.1376, 0.13859\nInvalid: 0.1418\nDt: 2026-12-01 19:38:08\n\n\ud83d\udfe2 Long 0.1314 - 0.13112\nTPs: 0.13537, 0.1366, 0.13783\nInvalid: 0.1418\nDt: 2026-12-01 19:38:08\n\n\ud83d\udfe2 Long 0.1286 - 0.12806\nTPs: 0.13364, 0.1352, 0.13676\nInvalid: 0.1418\nDt: 2026-12-01 19:38:08\n\n\ud83d\udfe2 Long 0.12819 - 0.12686\nTPs: 0.13339, 0.13499, 0.1366\nInvalid: 0.1418\nDt: 2026-12-01 19:38:08\n\n\ud83d\udd34 Short 0.15666 - 0.15483\nTPs: 0.14653, 0.14396, 0.1414\nInvalid: 0.1331\nDt: 2026-11-30 00:38:08\n\nWIF/USD 4h | Price: 0.1378\nHitrate: 67.3%\n\n\ud83d\udfe2 Long 0.11973 - 0.1164\nTPs: 0.12869, 0.13146, 0.13423\nInvalid: 0.1432\nDt: 2026-12-01 04:35:06",
+   "captured_at": "2026-12-02 00:08:30",
+   "prev_captured_at": "2026-12-01 06:13:38",
+   "stale_ladders": [
+    "15m Short 0.15483-0.15666: Dt 2026-11-29 23:55:10 UTC is before the previous read of this pair view (17.9h earlier); age 55.2h",
+    "1h Short 0.15483-0.15666: Dt 2026-11-30 00:38:08 UTC is before the previous read of this pair view (17.9h earlier); age 54.5h",
+    "4h Long 0.1164-0.11973: Dt 2026-12-01 04:35:06 UTC is before the previous read of this pair view (17.9h earlier); age 26.6h"
+   ]
+  },
+  "W/USD (11)": {
+   "text": "W/USD 15m | Price: 0.0090417976\nHitrate: 65.5%\n\n\ud83d\udd34 Short 0.0095885628 - 0.0095122626\nTPs: 0.0092306288, 0.009143632, 0.0090566352\nInvalid: 0.0087750014\nDt: 2026-11-30 16:26:09\n\nW/USD 1h | Price: 0.0090417976\nHitrate: 64.8%\n\n\ud83d\udfe2 Long 0.008890452 - 0.008873365\nTPs: 0.0090524347, 0.0091024712, 0.0091525078\nInvalid: 0.0093144904\nDt: 2026-12-01 13:13:08\n\n\ud83d\udfe2 Long 0.0088321128 - 0.0087760083\nTPs: 0.009016381, 0.0090733016, 0.0091302221\nInvalid: 0.0093144904\nDt: 2026-12-01 13:13:08\n\n\ud83d\udfe2 Long 0.0082943266 - 0.0082584894\nTPs: 0.0086751184, 0.0087927452, 0.008910372\nInvalid: 0.0092911638\nDt: 2026-11-28 05:34:08\n\n\ud83d\udfe2 Long 0.0064220128 - 0.0062140385\nTPs: 0.0075269393, 0.0078682516, 0.008209564\nInvalid: 0.0093144904\nDt: 2026-12-01 13:13:08\n\n\ud83d\udd34 Short 0.0095759496 - 0.0095663393\nTPs: 0.0091182456, 0.0089798293, 0.0088414129\nInvalid: 0.0083933192\nDt: 2026-11-29 04:36:08\n\n\ud83d\udd34 Short 0.0095885628 - 0.0095122626\nTPs: 0.0092306288, 0.009143632, 0.0090566352\nInvalid: 0.0087750014\nDt: 2026-11-30 16:26:08\n\n\ud83d\udd34 Short 0.0099188304 - 0.0098854156\nTPs: 0.009430072, 0.0092894161, 0.0091487603\nInvalid: 0.0086934167\nDt: 2026-11-30 00:40:08\n\nW/USD 4h | Price: 0.0090417976\nHitrate: 64.4%\n\n\ud83d\udfe2 Long 0.0064220128 - 0.0062140385\nTPs: 0.0075269393, 0.0078682516, 0.008209564\nInvalid: 0.0093144904\nDt: 2026-12-01 16:05:05\n\n\ud83d\udd34 Short 0.0106363248 - 0.0103512891\nTPs: 0.0091632593, 0.0087962762, 0.0084292932\nInvalid: 0.0072412634\nDt: 2026-11-21 04:04:06\n\n\ud83d\udd34 Short 0.0110855473 - 0.0106363248\nTPs: 0.0093394113, 0.0089387941, 0.0085381768\nInvalid: 0.0072412634\nDt: 2026-11-21 04:04:06",
+   "captured_at": "2026-12-02 00:08:31",
+   "prev_captured_at": "2026-12-01 12:08:49",
+   "stale_ladders": [
+    "15m Short 0.0095122626-0.0095885628: Dt 2026-11-30 16:26:09 UTC is before the previous read of this pair view (12.0h earlier); age 38.7h",
+    "1h Long 0.008873365-0.008890452: Dt 2026-12-01 13:13:08 UTC is before the previous read of this pair view (12.0h earlier); age 17.9h",
+    "1h Long 0.0087760083-0.0088321128: Dt 2026-12-01 13:13:08 UTC is before the previous read of this pair view (12.0h earlier); age 17.9h",
+    "1h Long 0.0082584894-0.0082943266: Dt 2026-11-28 05:34:08 UTC is before the previous read of this pair view (12.0h earlier); age 97.6h",
+    "1h Long 0.0062140385-0.0064220128: Dt 2026-12-01 13:13:08 UTC is before the previous read of this pair view (12.0h earlier); age 17.9h",
+    "1h Short 0.0095663393-0.0095759496: Dt 2026-11-29 04:36:08 UTC is before the previous read of this pair view (12.0h earlier); age 74.5h",
+    "1h Short 0.0095122626-0.0095885628: Dt 2026-11-30 16:26:08 UTC is before the previous read of this pair view (12.0h earlier); age 38.7h",
+    "1h Short 0.0098854156-0.0099188304: Dt 2026-11-30 00:40:08 UTC is before the previous read of this pair view (12.0h earlier); age 54.5h",
+    "4h Long 0.0062140385-0.0064220128: Dt 2026-12-01 16:05:05 UTC is before the previous read of this pair view (12.0h earlier); age 15.1h",
+    "4h Short 0.0103512891-0.0106363248: Dt 2026-11-21 04:04:06 UTC is before the previous read of this pair view (12.0h earlier); age 267.1h",
+    "4h Short 0.0106363248-0.0110855473: Dt 2026-11-21 04:04:06 UTC is before the previous read of this pair view (12.0h earlier); age 267.1h"
+   ]
+  },
+  "ADA/USD (6)": {
+   "text": "ADA/USD 1h | Price: 0.1482\nHitrate: 62.1%\n\n\ud83d\udfe2 Long 0.1395 - 0.1384\nTPs: 0.1445, 0.146, 0.1475\nInvalid: 0.1525\nDt: 2026-12-01 03:31:09\n\n\ud83d\udd34 Short 0.163 - 0.1612\nTPs: 0.1558, 0.1542, 0.1525\nInvalid: 0.1471\nDt: 2026-12-01 23:35:08\n\n\ud83d\udd34 Short 0.1633 - 0.1621\nTPs: 0.1537, 0.1511, 0.1485\nInvalid: 0.14\nDt: 2026-11-29 11:23:09\n\nADA/USD 4h | Price: 0.1482\nHitrate: 63.6%\n\n\ud83d\udfe2 Long 0.1395 - 0.1384\nTPs: 0.1445, 0.146, 0.1475\nInvalid: 0.1525\nDt: 2026-12-01 04:14:06\n\n\ud83d\udd34 Short 0.1626 - 0.1619\nTPs: 0.1561, 0.1543, 0.1525\nInvalid: 0.1467\nDt: 2026-12-02 04:36:06\n\n\ud83d\udd34 Short 0.1633 - 0.1621\nTPs: 0.1537, 0.1511, 0.1485\nInvalid: 0.14\nDt: 2026-11-29 12:06:06",
+   "captured_at": "2026-12-02 00:08:33",
+   "prev_captured_at": "2026-12-01 12:08:50",
+   "stale_ladders": [
+    "1h Long 0.1384-0.1395: Dt 2026-12-01 03:31:09 UTC is before the previous read of this pair view (12.0h earlier); age 27.6h",
+    "1h Short 0.1621-0.1633: Dt 2026-11-29 11:23:09 UTC is before the previous read of this pair view (12.0h earlier); age 67.8h",
+    "4h Long 0.1384-0.1395: Dt 2026-12-01 04:14:06 UTC is before the previous read of this pair view (12.0h earlier); age 26.9h",
+    "4h Short 0.1621-0.1633: Dt 2026-11-29 12:06:06 UTC is before the previous read of this pair view (12.0h earlier); age 67.0h"
+   ]
+  },
+  "ARB/USD (3)": {
+   "text": "ARB/USD 4h | Price: 0.1158\nHitrate: 67.2%\n\n\ud83d\udd34 Short 0.1291 - 0.1284\nTPs: 0.1194, 0.1166, 0.1138\nInvalid: 0.1047\nDt: 2026-11-25 16:21:06\n\n\ud83d\udd34 Short 0.155 - 0.1537\nTPs: 0.135, 0.1292, 0.1234\nInvalid: 0.1047\nDt: 2026-11-25 16:21:06\n\nARB/USD 1d | Price: 0.1158\nHitrate: 62.5%\n\n\ud83d\udfe2 Long 0.0986 - 0.0931\nTPs: 0.1389, 0.1514, 0.1638\nInvalid: 0.2042\nDt: 2026-10-21 00:18:05",
+   "captured_at": "2026-12-02 00:08:34",
+   "prev_captured_at": "2026-12-01 12:08:52",
+   "stale_ladders": [
+    "4h Short 0.1284-0.1291: Dt 2026-11-25 16:21:06 UTC is before the previous read of this pair view (12.0h earlier); age 158.8h",
+    "4h Short 0.1537-0.155: Dt 2026-11-25 16:21:06 UTC is before the previous read of this pair view (12.0h earlier); age 158.8h",
+    "1d Long 0.0931-0.0986: Dt 2026-10-21 00:18:05 UTC is before the previous read of this pair view (12.0h earlier); age 1014.8h"
+   ]
+  },
+  "BNB/USD (6)": {
+   "text": "BNB/USD 15m | Price: 567.81\nHitrate: 76.7%\n\n\ud83d\udfe2 Long 550.64 - 549.85\nTPs: 559.22, 561.87, 564.51\nInvalid: 573.09\nDt: 2026-12-01 21:15:10\n\n\ud83d\udfe2 Long 547.22 - 546.24\nTPs: 555.7, 558.32, 560.95\nInvalid: 569.43\nDt: 2026-12-02 05:08:10\n\nBNB/USD 1h | Price: 567.81\nHitrate: 68.5%\n\n\ud83d\udfe2 Long 550.64 - 549.85\nTPs: 559.22, 561.87, 564.51\nInvalid: 573.09\nDt: 2026-12-01 21:15:08\n\nBNB/USD 4h | Price: 567.81\nHitrate: 78.2%\n\n\ud83d\udfe2 Long 523.3 - 520.34\nTPs: 542.32, 548.2, 554.07\nInvalid: 573.09\nDt: 2026-12-02 00:07:06\n\n\ud83d\udd34 Short 627.81 - 624.23\nTPs: 592.24, 582.36, 572.48\nInvalid: 540.49\nDt: 2026-11-29 12:38:06\n\n\ud83d\udd34 Short 632.83 - 624.93\nTPs: 587.31, 575.68, 564.06\nInvalid: 526.43\nDt: 2026-11-25 16:28:06",
+   "captured_at": "2026-12-02 00:08:36",
+   "prev_captured_at": "2026-12-01 12:08:53",
+   "stale_ladders": [
+    "4h Short 624.23-627.81: Dt 2026-11-29 12:38:06 UTC is before the previous read of this pair view (12.0h earlier); age 66.5h",
+    "4h Short 624.93-632.83: Dt 2026-11-25 16:28:06 UTC is before the previous read of this pair view (12.0h earlier); age 158.7h"
+   ]
+  },
+  "DOGE/USD (7)": {
+   "text": "DOGE/USD 1h | Price: 0.05934\nHitrate: 65.9%\n\n\ud83d\udfe2 Long 0.05615 - 0.05584\nTPs: 0.0575, 0.05792, 0.05834\nInvalid: 0.05969\nDt: 2026-12-02 06:05:09\n\n\ud83d\udfe2 Long 0.0543 - 0.05383\nTPs: 0.0568, 0.05757, 0.05834\nInvalid: 0.06083\nDt: 2026-12-01 03:34:09\n\n\ud83d\udfe2 Long 0.05193 - 0.0513\nTPs: 0.05533, 0.05638, 0.05743\nInvalid: 0.06083\nDt: 2026-12-01 03:34:09\n\n\ud83d\udd34 Short 0.06289 - 0.06224\nTPs: 0.0596, 0.05878, 0.05797\nInvalid: 0.05533\nDt: 2026-11-29 11:26:08\n\nDOGE/USD 4h | Price: 0.05934\nHitrate: 62.5%\n\n\ud83d\udfe2 Long 0.0543 - 0.05383\nTPs: 0.0568, 0.05757, 0.05834\nInvalid: 0.06083\nDt: 2026-12-01 04:17:07\n\n\ud83d\udfe2 Long 0.05193 - 0.0513\nTPs: 0.05533, 0.05638, 0.05743\nInvalid: 0.06083\nDt: 2026-12-01 04:17:07\n\n\ud83d\udd34 Short 0.06289 - 0.06224\nTPs: 0.0596, 0.05878, 0.05797\nInvalid: 0.05533\nDt: 2026-11-29 12:09:07",
+   "captured_at": "2026-12-02 00:08:37",
+   "prev_captured_at": "2026-12-01 12:08:54",
+   "stale_ladders": [
+    "1h Long 0.05383-0.0543: Dt 2026-12-01 03:34:09 UTC is before the previous read of this pair view (12.0h earlier); age 27.6h",
+    "1h Long 0.0513-0.05193: Dt 2026-12-01 03:34:09 UTC is before the previous read of this pair view (12.0h earlier); age 27.6h",
+    "1h Short 0.06224-0.06289: Dt 2026-11-29 11:26:08 UTC is before the previous read of this pair view (12.0h earlier); age 67.7h",
+    "4h Long 0.05383-0.0543: Dt 2026-12-01 04:17:07 UTC is before the previous read of this pair view (12.0h earlier); age 26.9h",
+    "4h Long 0.0513-0.05193: Dt 2026-12-01 04:17:07 UTC is before the previous read of this pair view (12.0h earlier); age 26.9h",
+    "4h Short 0.06224-0.06289: Dt 2026-11-29 12:09:07 UTC is before the previous read of this pair view (12.0h earlier); age 67.0h"
+   ]
+  },
+  "ETH/USD (9)": {
+   "text": "ETH/USD 15m | Price: 1666.86\nHitrate: 76.5%\n\n\ud83d\udd34 Short 1691.24 - 1690.06\nTPs: 1676.38, 1672.15, 1667.92\nInvalid: 1654.24\nDt: 2026-12-02 03:45:11\n\n\ud83d\udd34 Short 1701.43 - 1699.98\nTPs: 1682.51, 1677.11, 1671.71\nInvalid: 1654.24\nDt: 2026-12-02 03:45:11\n\nETH/USD 1h | Price: 1666.86\nHitrate: 69.5%\n\n\ud83d\udfe2 Long 1593.02 - 1580.78\nTPs: 1654.91, 1674.03, 1693.15\nInvalid: 1755.04\nDt: 2026-11-27 06:30:09\n\n\ud83d\udd34 Short 1743 - 1736.19\nTPs: 1691.13, 1677.22, 1663.3\nInvalid: 1618.24\nDt: 2026-11-30 21:39:09\n\n\ud83d\udd34 Short 1849.23 - 1847.15\nTPs: 1759.7, 1732.69, 1705.68\nInvalid: 1618.24\nDt: 2026-11-30 21:39:09\n\nETH/USD 4h | Price: 1666.86\nHitrate: 70%\n\n\ud83d\udfe2 Long 1593.02 - 1580.78\nTPs: 1654.91, 1674.03, 1693.15\nInvalid: 1755.04\nDt: 2026-11-27 08:40:06\n\n\ud83d\udd34 Short 1743 - 1736.19\nTPs: 1691.13, 1677.22, 1663.3\nInvalid: 1618.24\nDt: 2026-12-01 00:31:06\n\n\ud83d\udd34 Short 1849.23 - 1847.15\nTPs: 1759.7, 1732.69, 1705.68\nInvalid: 1618.24\nDt: 2026-12-01 00:31:06\n\nETH/USD 1d | Price: 1666.86\nHitrate: 67.5%\n\n\ud83d\udd34 Short 3424.65 - 3186.72\nTPs: 2544.44, 2346.03, 2147.63\nInvalid: 1505.35\nDt: 2026-06-07 00:34:04",
+   "captured_at": "2026-12-02 00:08:38",
+   "prev_captured_at": "2026-12-01 12:08:56",
+   "stale_ladders": [
+    "1h Long 1580.78-1593.02: Dt 2026-11-27 06:30:09 UTC is before the previous read of this pair view (12.0h earlier); age 120.6h",
+    "1h Short 1736.19-1743.0: Dt 2026-11-30 21:39:09 UTC is before the previous read of this pair view (12.0h earlier); age 33.5h",
+    "1h Short 1847.15-1849.23: Dt 2026-11-30 21:39:09 UTC is before the previous read of this pair view (12.0h earlier); age 33.5h",
+    "4h Long 1580.78-1593.02: Dt 2026-11-27 08:40:06 UTC is before the previous read of this pair view (12.0h earlier); age 118.5h",
+    "4h Short 1736.19-1743.0: Dt 2026-12-01 00:31:06 UTC is before the previous read of this pair view (12.0h earlier); age 30.6h",
+    "4h Short 1847.15-1849.23: Dt 2026-12-01 00:31:06 UTC is before the previous read of this pair view (12.0h earlier); age 30.6h",
+    "1d Short 3186.72-3424.65: Dt 2026-06-07 00:34:04 UTC is before the previous read of this pair view (12.0h earlier); age 4278.6h"
+   ]
+  },
+  "INJ/USD (7)": {
+   "text": "INJ/USD 4h | Price: 5.961\nHitrate: 67.2%\n\n\ud83d\udfe2 Long 5.28068 - 5.19274\nTPs: 5.68343, 5.80784, 5.93225\nInvalid: 6.335\nDt: 2026-12-01 20:17:06\n\n\ud83d\udd34 Short 6.71592 - 6.68774\nTPs: 6.30011, 6.18037, 6.06063\nInvalid: 5.673\nDt: 2026-11-30 16:20:06\n\n\ud83d\udd34 Short 7.35323 - 7.22401\nTPs: 6.58645, 6.3895, 6.19256\nInvalid: 5.555\nDt: 2026-11-25 16:13:06\n\n\ud83d\udd34 Short 8.02396 - 7.94479\nTPs: 7.07696, 6.80889, 6.54082\nInvalid: 5.673\nDt: 2026-11-30 16:20:06\n\n\ud83d\udd34 Short 8.213 - 7.94479\nTPs: 7.03189, 6.74989, 6.4679\nInvalid: 5.555\nDt: 2026-11-25 16:13:06\n\nINJ/USD 1d | Price: 5.961\nHitrate: 69%\n\n\ud83d\udfe2 Long 5.16338 - 5.00729\nTPs: 6.79246, 7.29569, 7.79891\nInvalid: 9.428\nDt: 2026-10-17 00:00:04\n\n\ud83d\udfe2 Long 4.54811 - 4.11302\nTPs: 6.41223, 6.98806, 7.56388\nInvalid: 9.428\nDt: 2026-10-17 00:00:04",
+   "captured_at": "2026-12-02 00:08:40",
+   "prev_captured_at": "2026-12-01 12:09:15",
+   "stale_ladders": [
+    "4h Short 6.68774-6.71592: Dt 2026-11-30 16:20:06 UTC is before the previous read of this pair view (12.0h earlier); age 38.8h",
+    "4h Short 7.22401-7.35323: Dt 2026-11-25 16:13:06 UTC is before the previous read of this pair view (12.0h earlier); age 158.9h",
+    "4h Short 7.94479-8.02396: Dt 2026-11-30 16:20:06 UTC is before the previous read of this pair view (12.0h earlier); age 38.8h",
+    "4h Short 7.94479-8.213: Dt 2026-11-25 16:13:06 UTC is before the previous read of this pair view (12.0h earlier); age 158.9h",
+    "1d Long 5.00729-5.16338: Dt 2026-10-17 00:00:04 UTC is before the previous read of this pair view (12.0h earlier); age 1111.1h",
+    "1d Long 4.11302-4.54811: Dt 2026-10-17 00:00:04 UTC is before the previous read of this pair view (12.0h earlier); age 1111.1h"
+   ]
+  }
+ },
+ "notes": [
+  "Script run (thor_check.mjs --live) started 2026-12-02 00:07:26; /start sent once at 2026-12-02 00:07:26; THOR menu read 2026-12-02 00:07:29, All active read 2026-12-02 00:07:31 (mode new).",
+  "open_always: T:UNIUSDT, T:MORPHOUSDT, T:ONDOUSDT, T:ASTERUSDT. open_rotation (10): LTC/USD, SEI/USD, WIF/USD, W/USD, ADA/USD, ARB/USD, BNB/USD, DOGE/USD, ETH/USD, INJ/USD. skipped: SHIB/USD, SOL/BTC.",
+  "All active: 8 signals. Vs 18:13: dropped 15m JUP/USD Long, 15m WIF/USD Long.",
+  "Menu vs 18:13: BTC/USD 7->8, DOGE/USD 6->7, ETH/USD 7->9, HBAR/USD 7->5, HYPE/USD 1->2, JUP/USD 8->7, LTC/USD 0->1, SEI/USD 6->10, WIF/USD 9->8, XRP/USD 9->10.",
+  "No Ask Thor used. Only /start, THOR, All active and pair buttons tapped (code allow-list); Hyperliquid/Trade, Alert, Mute and Cancel untouched.",
+  "Ladder filter: 51 of 75 pair-view ladder(s) are old history (own Dt before the previous read of that pair, or older than max age {'15m': 12, '1h': 24, '4h': 48, '1d': 48}); the engine skips them (T:UNIUSDT 3, T:ONDOUSDT 2, SEI/USD 4, WIF/USD 3, W/USD 11, ADA/USD 4, ARB/USD 3, BNB/USD 2, DOGE/USD 6, ETH/USD 7, INJ/USD 6).",
+  "no reply for T:MORPHOUSDT (1) (timeout)",
+  "no reply for T:ASTERUSDT (1) (timeout)"
+ ],
+ "taps": {
+  "text_messages_sent": [
+   "/start"
+  ],
+  "button_taps": [
+   "THOR",
+   "All active",
+   "pair T:UNIUSDT (1)",
+   "pair T:MORPHOUSDT (1)",
+   "pair T:ONDOUSDT (1)",
+   "pair T:ASTERUSDT (1)",
+   "pair LTC/USD (1)",
+   "pair SEI/USD (10)",
+   "pair WIF/USD (8)",
+   "pair W/USD (11)",
+   "pair ADA/USD (6)",
+   "pair ARB/USD (3)",
+   "pair BNB/USD (6)",
+   "pair DOGE/USD (7)",
+   "pair ETH/USD (9)",
+   "pair INJ/USD (7)"
+  ],
+  "button_tap_count": 16,
+  "cancel_tapped": false
+ }
+}

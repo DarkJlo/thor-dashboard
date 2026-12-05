@@ -1,0 +1,15 @@
+{
+ "check_2026-12-05T1212.json": {
+  "file": "check_2026-12-05T1212.json",
+  "ok": true,
+  "stale_ladders": [
+   "LTC/USD (5) 4h Short 50.74-51.67: Dt 2026-12-05 00:37:07 UTC is before the previous read of this pair view (12.1h earlier); age 18.6h",
+   "LTC/USD (5) 1d Short 50.74-51.67: Dt 2026-12-05 00:37:05 UTC is before the previous read of this pair view (12.1h earlier); age 18.6h",
+   "SUI/USD (5) 15m Long 0.503-0.507: Dt 2026-12-05 05:50:10 UTC is before the previous read of this pair view (12.1h earlier); age 13.4h"
+  ],
+  "rejected_items": [],
+  "rejected_views": [],
+  "view_warnings": [],
+  "new_signals": 28
+ }
+}

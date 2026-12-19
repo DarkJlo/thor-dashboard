@@ -39,6 +39,32 @@ assert keys("MAIN_BTC50")==["long_up"], keys("MAIN_BTC50")
 # skip reason recorded
 sk=c.execute("select status from trades where portfolio='MAIN_BTC50' and key='long_down'").fetchone()
 assert sk and sk[0]=="skip_btc_trend", sk
+# Test btc_trend() fixed-origin backfill, incremental _btc_4h.npy cache, and offline fallback
+import importlib; importlib.reload(T)
+calls=[]
+class _Resp:
+    def __init__(self, data): self._d=data
+    def json(self): return self._d
+def _fake_post(url, json=None, timeout=20):
+    req=json["req"]; calls.append(req["startTime"])
+    if len(calls)==1:
+        return _Resp([{"t":T.BTC_4H_ORIGIN+i*14400_000,"c":str(100+i)} for i in range(60)])
+    # second call: only recent bars returned; cache must preserve earlier bars
+    return _Resp([{"t":T.BTC_4H_ORIGIN+i*14400_000,"c":str(100+i)} for i in range(58,62)])
+T.requests.post=_fake_post
+T.BTCT.clear()
+v1=T.btc_trend(10)
+assert v1 is not None and len(v1[0])==50 and calls[0]==T.BTC_4H_ORIGIN, (len(v1[0]) if v1 else None, calls)
+T.BTCT.clear()
+v2=T.btc_trend(10)
+assert v2 is not None and len(v2[0])==52 and calls[1]>T.BTC_4H_ORIGIN, (len(v2[0]), calls)
+assert v2[0][0]==v1[0][0], "earliest cached bar drifted"
+# offline fallback uses _btc_4h.npy
+def _fail_post(*a, **kw): raise RuntimeError("offline")
+T.requests.post=_fail_post
+T.BTCT.clear()
+v3=T.btc_trend(10)
+assert v3 is not None and len(v3[0])==52, v3
 print("OK")
 '''
 def main():

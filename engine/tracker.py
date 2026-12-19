@@ -433,21 +433,32 @@ def leverage(sym,direction,entry,stop,M):
 def cached(sym):
     f=os.path.join(CDIR,sym.replace('/','_')+'.npy'); return np.load(f) if os.path.exists(f) else None
 BTCT={}
+BTC_4H_ORIGIN=1785542400000   # 2026-08-01 00:00:00 UTC (>65d before earliest signal; fixed so EMA history never rolls off or drifts)
 def btc_trend(n=None):
-    """BTC 4h close vs EMA(n) from Hyperliquid 4h candles (1 request/cycle). Returns (close_times, above_flags).
-    n defaults to variants.btc_ema (50). Cached per period for ~120s."""
+    """BTC 4h close vs EMA(n) from Hyperliquid 4h candles (1 request/cycle, cached in candle_cache/_btc_4h.npy).
+    Returns (close_times, above_flags). n defaults to variants.btc_ema (50). Cached in memory per period for ~120s."""
     n=int(n if n is not None else CFG.get('variants',{}).get('btc_ema',50))
     cache=BTCT.get(n)
     if cache and cache.get('t',0)>time.time()-120: return cache['v']
-    now=int(time.time()*1000); v=None
+    now=int(time.time()*1000); v=None; f=os.path.join(CDIR,'_btc_4h.npy')
+    a=np.load(f) if os.path.exists(f) else np.empty((0,2))
+    start=BTC_4H_ORIGIN if (not len(a) or a[0,0]>BTC_4H_ORIGIN+14400_000) else max(BTC_4H_ORIGIN,int(a[-1,0])-3*14400_000)
     try:
-        r=requests.post('https://api.hyperliquid.xyz/info',json={'type':'candleSnapshot','req':{'coin':'BTC','interval':'4h','startTime':now-400*14400_000,'endTime':now}},timeout=20).json()
-        a=np.array([[x['t']+14400_000,float(x['c'])] for x in r if x['t']+14400_000<=now])
+        r=requests.post('https://api.hyperliquid.xyz/info',json={'type':'candleSnapshot','req':{'coin':'BTC','interval':'4h','startTime':start,'endTime':now}},timeout=20).json()
+        got=[[x['t']+14400_000,float(x['c'])] for x in r if x['t']+14400_000<=now]
+        if got:
+            d={int(t):float(c) for t,c in a}
+            for t,c in got: d[int(t)]=c
+            a=np.array(sorted(d.items()),dtype=float)
+            np.save(f,a)
+    except Exception as e: log('btc trend fetch failed',e)
+    if len(a)>n:
         ema=pd.Series(a[:,1]).ewm(span=n,adjust=False).mean().values
         v=(a[n:,0],a[n:,1]>ema[n:]); BTCT[n]=dict(t=time.time(),v=v)
         # keep legacy BTCT['t']/['v'] in sync when n is the default so old callers/tests still work
         if n==int(CFG.get('variants',{}).get('btc_ema',50)): BTCT.update(t=time.time(),v=v)
-    except Exception as e: log('btc trend fetch failed',e); v=(cache or {}).get('v') or BTCT.get('v')
+    else:
+        v=(cache or {}).get('v') or BTCT.get('v')
     return v
 def path(s,mode,hold_h=None,partial_frac=None):
     """Re-simulate one signal for an execution variant on cached candles (same conservative rules as step()).

@@ -1,0 +1,11 @@
+2026-12-19 00:08:05 check_2026-12-19T0006.json: 40 old ladder(s) skipped (stale_history), e.g. T:ALGOUSDT (1) 1h Long 0.09452-0.09549: Dt 2026-12-18 20:19:09 UTC is before the previous read of this pair view (5.9h earlier); age 10.8h
+2026-12-19 00:08:05 suspect signal T:ICPUSDT 1h Long entry mid 1.325 is -13.3% from HL mid 1.528 (limit 5% for 1h)
+2026-12-19 00:08:05 suspect signal FART/USD 15m Short entry mid 0.07341 is +7.5% from HL mid 0.0683 (limit 5% for 15m)
+2026-12-19 00:08:05 suspect signal AVAX/USD 15m Long entry mid 5.5 is -10.8% from HL mid 6.1626 (limit 5% for 15m)
+2026-12-19 00:08:05 suspect signal BNB/USD 1h Long entry mid 423.96 is -6.8% from HL mid 454.665 (limit 5% for 1h)
+2026-12-19 00:08:05 suspect signal DOGE/USD 1h Long entry mid 0.04413 is -11.7% from HL mid 0.049973 (limit 5% for 1h)
+2026-12-19 00:08:05 suspect signal HBAR/USD 15m Long entry mid 0.043385 is -10.9% from HL mid 0.048695 (limit 5% for 15m)
+2026-12-19 00:08:05 suspect signal HBAR/USD 1h Long entry mid 0.043325 is -11.0% from HL mid 0.048695 (limit 5% for 1h)
+2026-12-19 00:08:11 FROZEN SAND/USD stale: last closed 1m candle ended 7 min ago (hyperliquid)
+2026-12-19 00:08:49 cycle {'ts': '2026-12-19 00:08:49', 'epoch': 1797664129, 'new_signals': 16, 'status': {'cancelled': 1981, 'closed': 1032, 'duplicate': 5, 'filled': 4, 'pending': 18, 'stale_history': 43, 'suspect': 2052}, 'still_enterable': 1, 'sources': {'AVAX/USD': 'hyperliquid', 'BNB/USD': 'hyperliquid', 'BTC/USD': 'hyperliquid', 'FART/USD': 'hyperliquid', 'HBAR/USD': 'hyperliquid', 'JTO/USD': 'hyperliquid', 'LTC/USD': 'hyperliquid', 'SAND/USD': 'hyperliquid', 'SEI/USD': 'hyperliquid', 'T:ATOMUSDT': 'hyperliquid', 'T:ENAUSDT': 'hyperliquid', 'T:LINKUSDT': 'hyperliquid', 'XRP/USD': 'hyperliquid'}, 'frozen': {'SAND/USD': 'stale: last closed 1m candle ended 7 min ago (hyperliquid)'}, 'mark_rejected': {}, 'inbox': {'check_2026-12-19T0006.json': {'ok': True, 'error': None, 'new': 16, 'rejected': 0, 'warnings': 1, 'stale': 40}}}
+cycle_seconds=45

@@ -74,7 +74,8 @@ class Rq:
 now=T.time.time()*1000; today=int(now)//DAY; good=[dict(t=(today-i)*DAY,h='2',l='1',c='1.5') for i in range(1,80)]
 T._pause=lambda:None; T.DAILY.clear(); T.requests=Rq([[],good]); dd=DC0('BTC/USD')
 assert T.requests.calls==2 and today-1 in dd and len(dd)==79,(T.requests.calls,len(dd or {}))
-T.DAILY.clear(); T.requests=Rq([[],[]]); assert DC0('BTC/USD')=={} and T.requests.calls==2
+T.DAILY.clear(); T.requests=Rq([[],[]]); assert DC0('BTC/USD')==dd and T.requests.calls==2   # 2026-12-20: empty snapshots now fall back to the disk cache written by the last complete fetch (was {})
+import os as _os; _os.remove(T._daily_path('BTC/USD')); T.DAILY.clear(); T.requests=Rq([[],[]]); assert DC0('BTC/USD')=={} and T.requests.calls==2   # no disk cache -> legacy {}
 n+=1
 print('OK',n)
 '''

@@ -51,7 +51,12 @@ jobs:
         env: {ALLOW_SHRINK: "${{ inputs.allow_shrink }}"}
         run: |
           mkdir -p ../out && cd engine
-          if [ "$(date -u +%M)" -lt 6 ] || [ ! -f candles.tgz ]; then tar czf candles.tgz candle_cache; fi   # hourly backup of candle history
+          # hourly backup of candle history, by backup AGE (not minute-of-hour, which cron lag made miss ~90% of hours).
+          # The age comes from candle_cache/.backup_ts stored inside candles.tgz: git checkouts reset file mtimes, so -mmin on candles.tgz alone is not reliable.
+          bts=$(tar xzOf candles.tgz candle_cache/.backup_ts 2>/dev/null | tr -dc '0-9' || true); now=$(date +%s)
+          if [ ! -f candles.tgz ] || [ -z "$bts" ] || [ $(( now - bts )) -gt 3600 ] || [ -n "$(find candles.tgz -mmin +60 2>/dev/null)" ]; then
+            echo "$now" > candle_cache/.backup_ts; tar czf candles.tgz candle_cache; echo "candles.tgz backup refreshed (previous backup ts: ${bts:-none})"
+          fi
           # gate: db present, opens, integrity ok, signal + closed-trade counts not lower than the previous state (override: allow_shrink)
           python check_state.py tracker.db ../../state/tracker.db
           for f in candles.tgz tracker.db journal.csv hl_meta.json heartbeat ingested.txt last_run.log dashboard.html version.json; do
@@ -81,7 +86,11 @@ jobs:
           d=$(date +%F); R="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
           mkdir -p ../bk && cd ../bk && git init -q && git checkout -q -b state-backups
           git fetch -q --depth=1 "$R" state-backups 2>/dev/null && git checkout -q FETCH_HEAD -- . 2>/dev/null || true   # first run: branch doesn't exist yet
-          if [ -d "backups/$d" ] && [ "$(date -u +%M)" -ge 6 ]; then echo "backup for $d already taken this hour"; exit 0; fi
+          # skip only if today's backup exists and is < 60 min old (age from the timestamp in its RUN file; checkout mtimes are not reliable).
+          if [ -d "backups/$d" ] && [ -f "backups/$d/RUN" ]; then
+            rts=$(awk '{print $(NF-2), $(NF-1)}' "backups/$d/RUN" | TZ=America/Phoenix date -f - +%s 2>/dev/null || true)
+            if [ -n "$rts" ] && [ $(( $(date +%s) - rts )) -lt 3600 ]; then echo "backup for $d is $(( ($(date +%s) - rts) / 60 )) min old (<60): skipping"; exit 0; fi
+          fi
           mkdir -p "backups/$d" && E=$GITHUB_WORKSPACE/engine
           gzip -9c $E/tracker.db > "backups/$d/tracker.db.gz"; gzip -9c $E/journal.csv > "backups/$d/journal.csv.gz"
           cp $E/ingested.txt $E/heartbeat "backups/$d/"; echo "run ${{ github.run_id }} $(date '+%F %T %Z')" > "backups/$d/RUN"

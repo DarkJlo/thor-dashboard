@@ -1,6 +1,6 @@
 # THOR paper tracker config (paper only, no orders ever placed)
 poll_seconds: 180
-candles: {source: hyperliquid, interval: 1m, fallback: [binance, okx, okxswap], fallback_intervals: [1m, 5m], cache_dir: candle_cache, request_pause: 0.25}   # HL candleSnapshot first (~5000 candles deep); older/missing windows from fallback; live price = HL allMids
+candles: {source: hyperliquid, interval: 1m, fallback: [binance, okx, okxswap], fallback_intervals: [1m, 5m], cache_dir: candle_cache, request_pause: 0.25, stale_grace_min: 15}   # HL candleSnapshot first (~5000 candles deep); older/missing windows from fallback; live price = HL allMids
 costs: {taker_fee: 0.00045, slippage: 0.0002}   # per side
 stop_rr: 1.5            # stop distance = TP1 distance / stop_rr
 timeouts_days: {15m: 1, 1h: 3, 4h: 7, 1d: 21}   # max wait for fill, and max hold after fill

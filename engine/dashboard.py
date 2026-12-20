@@ -8,9 +8,13 @@ def ext_candles(D,syms):
     """View-only charts for assets not on Hyperliquid (stocks, SOL/BTC...): Yahoo Finance candles fetched by the engine
     (the browser can't call Yahoo directly). Cached in ext_candles.json, refreshed at most every 30 min. Never used for trading."""
     import requests
-    F=os.path.join(D,'ext_candles.json')
+    cd=os.path.join(D,'candle_cache'); F=os.path.join(cd,'ext_candles.json')   # inside candle_cache/ so it rides the Actions candle cache (+ candles.tgz backup)
+    try: os.makedirs(cd,exist_ok=True)
+    except Exception: pass
     try: C=json.load(open(F))
-    except Exception: C={}
+    except Exception:
+        try: C=json.load(open(os.path.join(D,'ext_candles.json')))   # migrate the legacy location once
+        except Exception: C={}
     out={}
     for sym in syms:
         b=str(sym).replace('T0:','').replace('T:','')
@@ -35,7 +39,7 @@ def ext_candles(D,syms):
                     e={'t':time.time(),'src':'Yahoo '+y,'bars':got};break
             C[sym]=e
         if e.get('bars'): out[sym]=e
-    try: json.dump(C,open(F,'w'))
+    try: json.dump(C,open(F+'.tmp','w')); os.replace(F+'.tmp',F)
     except Exception: pass
     return out
 

@@ -67,6 +67,7 @@ def db():
     c.execute("create table if not exists trades (px_src,leverage,margin,liq_px,max_lev,lev_src,portfolio,confluence,htf_confluent,key,symbol,timeframe,direction,fill_ts,entry,stop,exit_ts,exit_px,reason,status,notional,ret,pnl,r,risk,boosted)")
     c.execute("create table if not exists equity (portfolio,ts,equity)")
     c.execute('create table if not exists trend_memo (symbol, start_ts integer, trend integer, primary key (symbol, start_ts))')
+    c.execute('create table if not exists asset_ema_memo (symbol, fill_ts integer, direction, n integer, ok integer, primary key (symbol, fill_ts, direction, n))')
     have=[x[1] for x in c.execute('pragma table_info(signals)')]
     for col in['confluence','live_state','px_src','dedup_key']:
         if col not in have: c.execute(f'alter table signals add column {col}')
@@ -263,7 +264,11 @@ def _fallback(sym,t0,t1):
 def candles(sym,start):
     now=int(time.time()*1000); f=os.path.join(CDIR,sym.replace('/','_')+'.npy')
     cache=np.load(f) if os.path.exists(f) else np.zeros((0,7))
-    if len(cache) and cache[0,0]>start: cache=np.zeros((0,7))      # need older data than cached: rebuild
+    if len(cache) and cache[0,0]>start:   # need older data than cached: prepend older fallback bars, never wipe the cached HL candles
+        old=_fallback(sym,int(start),int(cache[0,0])); old=[r for r in old if r[0]<cache[0,0]]
+        if old:
+            cache=np.concatenate([np.array(old,dtype=float).reshape(-1,7),cache]); cache=cache[np.argsort(cache[:,0],kind='stable')]; cache=cache[np.r_[True,np.diff(cache[:,0])>0]]
+            np.save(f,cache)
     have_to=int(cache[-1,0]+cache[-1,5]) if len(cache) else int(start)
     new=[]; iv=CC.get('interval','1m'); M=hl_meta(); a=hl_asset(sym,M)
     if CC.get('source','hyperliquid')=='hyperliquid' and a is not None:
@@ -336,7 +341,7 @@ def marks():
 def markx(sym):
     """(live price, venue): Hyperliquid allMids, else Binance spot ticker"""
     b=base(sym)
-    for k,f in [(b,1),('k'+b,1e-3)]:
+    for k,f in [(b,1),('k'+b,1e-3),(b+'COIN',1)]:
         if k in MARKS: return MARKS[k]*f,'hyperliquid'
     try: return float(requests.get('https://data-api.binance.vision/api/v3/ticker/price',params=dict(symbol=b+'USDT'),timeout=10).json()['price']),'binance'
     except Exception: return None,None
@@ -537,6 +542,8 @@ def daily_candles(sym):
     M=hl_meta()
     if hl_asset(sym,M) is None: return None
     cn=next((k for k in (base(sym),'k'+base(sym),base(sym)+'COIN') if k in M['assets']),None)
+    disk,disk_day=_daily_load(sym)
+    # disk is a FALLBACK only: a fresh complete HL snapshot is always preferred, so results stay identical to the pre-cache engine
     d=None
     for att in (1,2):   # an empty / truncated (non-error) snapshot used to flip past TREND55 decisions to skip_trend_nodata silently
         try:
@@ -546,15 +553,36 @@ def daily_candles(sym):
             if today-1 in d: break
             log('daily candles incomplete',sym,f'attempt {att}: {len(d)} days, last {max(d) if d else None}')
         except Exception as e: log('daily candles failed',sym,f'attempt {att}:',e); d=None
+    if d and today-1 in d: _daily_save(sym,d,today)   # complete snapshot -> persist completed days
+    elif disk:   # transient HL 1d failure/truncation: fall back to the last good completed days on disk instead of None/partial
+        log('daily candles: using disk cache',sym,f'{len(disk)} days'); d=disk
     DAILY[sym]=(today,d); return d
-def asset_ema_ok(D,t_ms,direction,n):
+def _daily_path(sym): return os.path.join(CDIR,'_daily_'+sym.replace('/','_').replace(':','_')+'.npy')
+def _daily_load(sym):
+    try:
+        a=np.load(_daily_path(sym))
+        if a.ndim!=2 or a.shape[1]!=5 or not len(a): return None,None
+        return {int(r[1]):(float(r[2]),float(r[3]),float(r[4])) for r in a},int(a[0,0])
+    except Exception: return None,None
+def _daily_save(sym,d,today):
+    try:
+        rows=[[today,k,v[0],v[1],v[2]] for k,v in sorted(d.items()) if k<today]
+        if rows:
+            f=_daily_path(sym); tmp=f+'.tmp.npy'; np.save(tmp,np.array(rows,dtype=float)); os.replace(tmp,f)
+    except Exception as e: log('daily cache save failed',sym,e)
+def asset_ema_ok(D,t_ms,direction,n,sym=None):
     """Last completed UTC-day close vs that asset's daily EMA(n), at fill (mirrors scratch/bt_ema200_supertrend.py).
     D: {UTC day index: (h, l, c)} from daily_candles (or None). No lookahead: only days whose close_t <= t_ms (day <= t_ms//DAYMS-1).
     EMA = pandas ewm(span=n, adjust=False) on the chronological series of available closes; first n-1 values are treated as unwarmed.
     Long only if close > ema, Short only if close < ema (equal is not allowed).
     Returns True (take), False (skip), None (no/failed/empty data or no closed day before fill -> caller skip_asset_ema_nodata).
-    Uncovered (fewer than n closes up to the last closed day) returns True, matching the backtest (uncovered trades pass)."""
-    if not D or t_ms is None or t_ms!=t_ms: return None
+    Uncovered (fewer than n closes up to the last closed day) returns True, matching the backtest (uncovered trades pass).
+    With sym given, a known True/False is memoised in tracker.db (asset_ema_memo, like trend_memo): it only depends on days completed
+    before the fill, so a later failed/partial daily fetch can no longer flip a past decision to skip_asset_ema_nodata."""
+    if t_ms is None or t_ms!=t_ms: return None
+    n_=int(n); mk=(sym,int(t_ms),direction,n_) if sym is not None else None
+    if mk is not None and mk in EMA_MEMO: return bool(EMA_MEMO[mk])
+    if not D: return None
     n=int(n); k=int(t_ms)//DAYMS-1
     days=sorted(d for d in D if d<=k)
     if not days: return None
@@ -562,7 +590,10 @@ def asset_ema_ok(D,t_ms,direction,n):
     if len(closes)<n: return True
     ema=pd.Series(closes).ewm(span=n,adjust=False).mean().values
     c,e=float(closes[-1]),float(ema[-1])
-    return (c<e) if direction=='Short' else (c>e)
+    v=(c<e) if direction=='Short' else (c>e)
+    if mk is not None: EMA_MEMO[mk]=int(v); EMA_NEW.append((*mk,int(v)))
+    return v
+EMA_MEMO={}; EMA_NEW=[]   # loaded / flushed by portfolios(c) (table asset_ema_memo, created in db())
 TREND_MEMO={}; TREND_NEW=[]   # loaded / flushed by portfolios(c) (table trend_memo, created in db())
 def trend_at(sym,t_ms):
     """donchian_trend(daily_candles(sym),t_ms), memoised in tracker.db once known: it only uses days completed before t_ms, so a known
@@ -588,7 +619,7 @@ def donchian_trend(D,t_ms,n=55,slope_days=5):
     if m is None or m0 is None: return None
     c=D[k][2]; s=m-m0
     return 1 if (c>m and s>0) else (-1 if (c<m and s<0) else 0)
-def variants(X,P,now):
+def variants(X,P,now,c=None):
     """per-portfolio filters / execution variants; sets _why (skip reason) and may change fill/exit fields"""
     X=X.copy(); X['_why']=None
     if not len(X): return X
@@ -597,18 +628,18 @@ def variants(X,P,now):
         ok=(X.confluence.fillna(0)>=P['min_confluence'])&(X.timeframe.isin(['4h','1d'])|(X.htf=='yes'))
         X.loc[~ok,'_why']='skip_confluence'
     if P.get('require_live_tfs'):   # same-asset same-direction signals of ALL these timeframes must be live at fill time (the signal itself counts)
-        G=pd.read_sql("select symbol,direction,timeframe,start_ts,exit_ts from signals where status not in ('malformed','suspect','duplicate') and not (status='stale_history' and exit_ts is null)",sqlite3.connect(DB)); G['end']=G.exit_ts.fillna(now+1)
+        G=pd.read_sql("select symbol,direction,timeframe,start_ts,exit_ts from signals where status not in ('malformed','suspect','duplicate') and not (status='stale_history' and exit_ts is null)",c if c is not None else sqlite3.connect(DB)); G['end']=G.exit_ts.fillna(now+1)
         def has(r):
             g=G[(G.symbol==r.symbol)&(G.direction==r.direction)&(G.start_ts<=r.fill_ts)&(G.end>r.fill_ts)]; return set(P['require_live_tfs'])<=set(g.timeframe)|{r.timeframe}
         ok=X.apply(has,axis=1); X.loc[~ok&X._why.isna(),'_why']='skip_confluence'
     if P.get('veto_opposite_live_tfs'):   # skip when a same-asset OPPOSITE-direction signal of ANY of these timeframes is live at fill time (default off)
-        G3=pd.read_sql("select symbol,direction,timeframe,start_ts,exit_ts from signals where status not in ('malformed','suspect','duplicate') and not (status='stale_history' and exit_ts is null)",sqlite3.connect(DB)); G3['end']=G3.exit_ts.fillna(now+1)
+        G3=pd.read_sql("select symbol,direction,timeframe,start_ts,exit_ts from signals where status not in ('malformed','suspect','duplicate') and not (status='stale_history' and exit_ts is null)",c if c is not None else sqlite3.connect(DB)); G3['end']=G3.exit_ts.fillna(now+1)
         VT=set(P['veto_opposite_live_tfs'])
         def vetoed(r):
             g=G3[(G3.symbol==r.symbol)&(G3.direction!=r.direction)&(G3.start_ts<=r.fill_ts)&(G3.end>r.fill_ts)]; return bool(VT&set(g.timeframe))
         bad=X.apply(vetoed,axis=1); X.loc[bad&X._why.isna(),'_why']='skip_confluence'
     if P.get('boost_risk'):   # generic: risk = boost_risk.risk when same-asset same-dir signals of ALL when_live_tfs are live at fill (same test as require_live_tfs)
-        B=P['boost_risk']; G2=pd.read_sql("select symbol,direction,timeframe,start_ts,exit_ts from signals where status not in ('malformed','suspect','duplicate') and not (status='stale_history' and exit_ts is null)",sqlite3.connect(DB)); G2['end']=G2.exit_ts.fillna(now+1)
+        B=P['boost_risk']; G2=pd.read_sql("select symbol,direction,timeframe,start_ts,exit_ts from signals where status not in ('malformed','suspect','duplicate') and not (status='stale_history' and exit_ts is null)",c if c is not None else sqlite3.connect(DB)); G2['end']=G2.exit_ts.fillna(now+1)
         def bst(r):
             g=G2[(G2.symbol==r.symbol)&(G2.direction==r.direction)&(G2.start_ts<=r.fill_ts)&(G2.end>r.fill_ts)]; return set(B['when_live_tfs'])<=set(g.timeframe)|{r.timeframe}
         X['_boost']=X.apply(bst,axis=1)
@@ -642,7 +673,7 @@ def variants(X,P,now):
             X.loc[bad&X._why.isna(),'_why']='skip_btc_trend'
     if P.get('asset_ema_gate'):   # default-off: Long only while this asset's last closed daily close > daily EMA(n); Short only while below (n = int gate). Uncovered (<n days) passes; no data -> skip_asset_ema_nodata.
         n=int(P['asset_ema_gate'])
-        ok=[asset_ema_ok(daily_candles(r.symbol),r.fill_ts,r.direction,n) for r in X.itertuples()]
+        ok=[asset_ema_ok(daily_candles(r.symbol),r.fill_ts,r.direction,n,r.symbol) for r in X.itertuples()]
         X['_asset_ema']=ok; nod=pd.isna(X._asset_ema); bad=~nod&(X._asset_ema==False)
         X.loc[nod&X._why.isna(),'_why']='skip_asset_ema_nodata'; X.loc[bad&X._why.isna(),'_why']='skip_asset_ema'
     if P.get('trend_filter'):   # opt-in: donchian55_slope = longs only above a rising 55d midpoint, shorts only below a falling one (at signal start_ts)
@@ -679,6 +710,9 @@ def variants(X,P,now):
     return X
 def portfolios(c):
     TREND_MEMO.clear(); TREND_MEMO.update({(r[0],int(r[1])):r[2] for r in c.execute('select symbol,start_ts,trend from trend_memo')}); TREND_NEW.clear()
+    EMA_MEMO.clear()   # EMA_NEW kept: entries computed before this call are still flushed below
+    try: EMA_MEMO.update({(r[0],int(r[1]),r[2],int(r[3])):r[4] for r in c.execute('select symbol,fill_ts,direction,n,ok from asset_ema_memo')})
+    except sqlite3.OperationalError: pass
     S=pd.read_sql("select * from signals where fill_ts is not null and status not in ('duplicate','suspect','malformed')",c); C=cost(); now=int(time.time()*1000); M=hl_meta()   # incl. v5 stale_history (fill_ts set): dropped after sorting below
     c.execute('create table if not exists margin (portfolio,ts,used,equity)'); c.execute('delete from trades'); c.execute('delete from equity'); c.execute('delete from margin'); D=CFG['portfolio_defaults']
     for name,p in CFG['portfolios'].items():
@@ -693,7 +727,7 @@ def portfolios(c):
         X['htf']=[('yes' if ((H.symbol==r.symbol)&(H.direction==r.direction)&(H.start_ts<=r.fill_ts)&(H.end>r.fill_ts)).any() else 'no') for r in X.itertuples()] if len(X) else []
         if P.get('require_htf_confluence'): X=X[X.htf=='yes']
         if P.get('start_after'): X=X[X.fill_ts>=int(pd.Timestamp(P['start_after']).tz_localize(TZ).timestamp()*1000)]   # account reset: fresh from this time
-        X=variants(X,P,now)
+        X=variants(X,P,now,c)
         # prioritize_confluence: signals filling at the same time compete for cap slots -> HTF-confluent first, then highest confluence score
         # stable + full tie-break (key is unique): equal fill_ts used to be ordered by numpy's default quicksort, whose tie order depends on the
         # runner CPU's SIMD level (AVX-512 vs AVX2), so cap/pause cascades and closed_trades flapped between GitHub runners (815/816, 2026-11-02)
@@ -740,6 +774,7 @@ def portfolios(c):
         c.execute('insert into margin values (?,?,?,?)',(name,now,sum(r['margin'] for r in rows if r['status']=='open'),eq+unreal))
         c.executemany('insert into equity values (?,?,?)',[(name,int(t),e) for t,e in curve])
     c.executemany('insert or replace into trend_memo values (?,?,?)',TREND_NEW); TREND_NEW.clear()
+    c.executemany('insert or replace into asset_ema_memo values (?,?,?,?,?)',EMA_NEW); EMA_NEW.clear()
     c.commit()
 def journal(c):
     T=pd.read_sql("select t.*,s.raw_text,s.source,s.tp1 from trades t join signals s using(key) where t.status in ('open','closed') order by t.fill_ts",c)
@@ -755,11 +790,12 @@ def publisher_watchdog():
 ONCE='--once' in sys.argv
 def cycle():
     c=db(); n=ingest(c); update_signals(c); confluence(c); portfolios(c); journal(c)
-    import dashboard; dashboard.build(c)
     st=dict(c.execute('select status,count(*) from signals group by status').fetchall())
-    en=c.execute("select count(*) from signals where live_state='still_enterable'").fetchone()[0]; c.close()
+    en=c.execute("select count(*) from signals where live_state='still_enterable'").fetchone()[0]
     hb=dict(ts=time.strftime('%F %T'),epoch=int(time.time()),new_signals=n,status=st,still_enterable=en,sources=SRC,frozen=dict(FROZEN),mark_rejected=dict(MARK_BAD),
-            inbox={k:dict(ok=v['ok'],error=v.get('error'),new=v.get('new_signals'),rejected=len(v.get('rejected_items',[]))+len(v.get('rejected_views',[])),warnings=len(v.get('view_warnings',[])),stale=len(v.get('stale_ladders',[]))) for k,v in INBOX_REPORT.items()}); open('heartbeat','w').write(json.dumps(hb)); log('cycle',hb)
+            inbox={k:dict(ok=v['ok'],error=v.get('error'),new=v.get('new_signals'),rejected=len(v.get('rejected_items',[]))+len(v.get('rejected_views',[])),warnings=len(v.get('view_warnings',[])),stale=len(v.get('stale_ladders',[]))) for k,v in INBOX_REPORT.items()})
+    open('heartbeat.tmp','w').write(json.dumps(hb)); os.replace('heartbeat.tmp','heartbeat'); log('cycle',hb)   # written BEFORE the page is built so dashboard.html carries this cycle's heartbeat
+    import dashboard; dashboard.build(c); c.close()
     if ONCE: return   # one-shot (GitHub Actions engine): never relaunch the box publisher
     try: publisher_watchdog()
     except Exception as e: log('watchdog error',e)

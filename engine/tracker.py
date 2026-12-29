@@ -383,6 +383,39 @@ def update_signals(c):
             if s['status'] in('pending','filled') and mk: s['last_px']=mk   # live mark for still_enterable / open PnL
             c.execute(f"update signals set {','.join(k+'=?' for k in COLS if k!='key')} where key=?",[s[k] if not (isinstance(s[k],float) and math.isnan(s[k])) else None for k in COLS if k!='key']+[s['key']])
     c.commit()
+def refresh_variant_candles(c):
+    """Keep candle caches current for symbols whose execution-variant position is still open after the base signal closed.
+    update_signals() only refreshes symbols with a pending/filled base signal, so a runner / TP2 / ladder / partial-TP1 trade that outlives its
+    base froze whenever no newer active signal used that exact symbol string (e.g. AAVE/USD vs T:AAVEUSDT). Only symbols whose cache is stale
+    (candle_health) and that some variant leaves open are fetched, once per symbol per cycle. Returns the refreshed symbols."""
+    now=int(time.time()*1000); done=[]
+    active={r[0] for r in c.execute("select distinct symbol from signals where status in ('pending','filled')")}
+    S=pd.read_sql("select * from signals where fill_ts is not null and status='closed'",c)
+    if not len(S): return done
+    modes=[]
+    for P in CFG.get('portfolios',{}).values():
+        if P.get('execution') in ('better_entry','runners','tp2','half_tp1','nostop','ladder'):
+            modes.append((P['execution'],P.get('max_hold_hours') if P['execution']=='ladder' else None,None))
+        if P.get('partial_tp1'): modes.append(('partial_tp1',P.get('runner_max_hours'),float(P['partial_tp1'])))
+    modes=list(dict.fromkeys(modes))
+    if not modes: return done
+    for sym,g in S.groupby('symbol'):
+        if sym in active: continue   # update_signals() refreshed it this cycle
+        a=cached(sym)
+        if a is None or not len(a) or candle_health(a,int(g.fill_ts.min())) is None: continue   # no cache, or already current
+        rows=g.to_dict('records'); opened=False
+        for mode,hold,frac in modes:
+            for s in rows:
+                try: p=path(s,mode,hold,frac)
+                except Exception as e: log('variant check failed',sym,mode,e); continue
+                if p['status']!='closed' and not p.get('why'): opened=True; break
+            if opened: break
+        if not opened: continue
+        try:
+            candles(sym,int(a[0,0])); b=cached(sym); done.append(sym)
+            log('variant candle refresh',sym,'cache end',time.strftime('%F %H:%M',time.gmtime((b[-1,0]+b[-1,5])/1000)) if b is not None and len(b) else None)
+        except Exception as e: log('variant candle refresh failed',sym,e)
+    return done
 # ---------- portfolios ----------
 def cost(): return 2*(CFG['costs']['taker_fee']+CFG['costs']['slippage'])
 def assets(f):
@@ -789,7 +822,7 @@ def publisher_watchdog():
     import subprocess; subprocess.Popen(['setsid','nohup','./run_publish.sh'],cwd=d,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,stdin=subprocess.DEVNULL,start_new_session=True); log('publisher watchdog: restarted run_publish.sh')
 ONCE='--once' in sys.argv
 def cycle():
-    c=db(); n=ingest(c); update_signals(c); confluence(c); portfolios(c); journal(c)
+    c=db(); n=ingest(c); update_signals(c); refresh_variant_candles(c); confluence(c); portfolios(c); journal(c)
     st=dict(c.execute('select status,count(*) from signals group by status').fetchall())
     en=c.execute("select count(*) from signals where live_state='still_enterable'").fetchone()[0]
     hb=dict(ts=time.strftime('%F %T'),epoch=int(time.time()),new_signals=n,status=st,still_enterable=en,sources=SRC,frozen=dict(FROZEN),mark_rejected=dict(MARK_BAD),

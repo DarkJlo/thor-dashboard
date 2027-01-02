@@ -1,0 +1,7 @@
+2027-01-02 08:45:24 variant candle refresh ARB/USD cache end 2027-01-02 15:45
+2027-01-02 08:45:29 variant candle refresh LIT/USD cache end 2027-01-02 15:45
+2027-01-02 08:45:30 variant candle refresh LTC/USD cache end 2027-01-02 15:45
+2027-01-02 08:45:31 variant candle refresh SEI/USD cache end 2027-01-02 15:45
+2027-01-02 08:45:58 daily candles failed ATOM/USD attempt 1: None
+2027-01-02 08:46:08 cycle {'ts': '2027-01-02 08:46:08', 'epoch': 1798904768, 'new_signals': 0, 'status': {'cancelled': 2383, 'closed': 1228, 'duplicate': 5, 'filled': 6, 'pending': 10, 'stale_history': 43, 'suspect': 2368}, 'still_enterable': 1, 'sources': {'AAVE/USD': 'hyperliquid', 'ADA/USD': 'hyperliquid', 'AVAX/USD': 'hyperliquid', 'BTC/USD': 'hyperliquid', 'DOT/USD': 'hyperliquid', 'ETH/USD': 'hyperliquid', 'INJ/USD': 'hyperliquid', 'JUP/USD': 'hyperliquid', 'SAND/USD': 'hyperliquid', 'SHIB/USD': 'hyperliquid', 'SOL/USD': 'hyperliquid', 'SUI/USD': 'hyperliquid', 'T:ICPUSDT': 'hyperliquid', 'UNI/USD': 'hyperliquid', 'ARB/USD': 'binance+hyperliquid', 'LIT/USD': 'hyperliquid+okx', 'LTC/USD': 'binance+hyperliquid', 'SEI/USD': 'binance+hyperliquid'}, 'frozen': {}, 'mark_rejected': {}, 'inbox': {}}
+cycle_seconds=54
